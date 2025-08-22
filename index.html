@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Konoha Course Scheduler</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Konoha Course Scheduler</h1>
+    <p class="subtitle">9:00–18:00 </p>
+  </header>
+
+  <main class="grid">
+    <!-- Department / Student -->
+    <section class="panel">
+      <h2>Department Info</h2>
+      <div class="row">
+        <label>Department</label>
+        <input id="department" type="text" placeholder="e.g., Computer Science" />
+      </div>
+      <div class="row">
+        <label>Student ID</label>
+        <input id="studentId" type="text" placeholder="e.g., CS12345" />
+      </div>
+      <div class="panel-actions">
+        <button id="btnLoadDefaults" type="button">Load Defaults</button>
+        <button id="btnClearStorage" type="button">Clear Saved Data</button>
+      </div>
+    </section>
+
+    <!-- Rooms Editor -->
+    <section class="panel">
+      <h2>Rooms</h2>
+      <div id="roomsList" class="list"></div>
+      <div class="panel-actions">
+        <button id="btnAddRoom" type="button">Add Room</button>
+      </div>
+    </section>
+
+    <!-- Courses Editor -->
+    <section class="panel">
+      <h2>Courses</h2>
+      <div id="coursesList" class="list"></div>
+      <div class="panel-actions">
+        <button id="btnAddCourse" type="button">Add Course</button>
+      </div>
+    </section>
+
+    <!-- Controls / Output -->
+    <section class="panel panel-wide">
+      <h2>Schedule</h2>
+      <div class="panel-actions">
+        <button id="generateBtn" type="button">Generate Schedule</button>
+      </div>
+      <div id="alerts"></div>
+      <div id="scheduleOutput" class="table-wrap"></div>
+      <div id="legend" class="legend"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Tip: Click “Load Defaults” to start from a sample set. Your edits are saved automatically.</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

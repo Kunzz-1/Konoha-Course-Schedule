@@ -1,0 +1,298 @@
+:root {
+  --bg: #f6f7fb;
+  --panel: #97dcfe;
+  --text: #222;
+  --muted: #6c6f7a;
+  --line: #e6e8ef;
+  --primary: #2563eb;
+  --primary-hover: #1e4fd1;
+  --danger: #ef4444;
+  --chip: #eef2ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial,
+    sans-serif;
+  color: var(--text);
+  /* Naruto themed background */
+  background: url("/sage\ mode\ naruto.jpg") center
+      center/cover no-repeat fixed,
+    #ff9900;
+}
+
+header {
+  padding: 24px 16px 8px;
+  text-align: center;
+}
+h1 {
+  margin: 0 0 6px 0;
+  font-size: 28px;
+}
+.subtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(12, 1fr);
+  padding: 16px;
+}
+.panel {
+  grid-column: span 12;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+@media (min-width: 980px) {
+  .panel:nth-child(1) {
+    grid-column: span 4;
+  }
+  .panel:nth-child(2) {
+    grid-column: span 4;
+  }
+  .panel:nth-child(3) {
+    grid-column: span 4;
+  }
+  .panel-wide {
+    grid-column: span 12;
+  }
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.row input {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.panel-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+button {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+button.secondary {
+  background: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.item {
+  display: grid;
+  grid-template-columns: 1fr 130px 90px 90px auto;
+  gap: 8px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  overflow-x: auto; /* Add this to allow horizontal scroll if needed */
+}
+.item.rooms {
+  grid-template-columns: 1fr 120px auto;
+}
+.item input {
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 10px;
+}
+.item label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.item .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Ensure Remove button is styled and visible */
+.item button,
+.item .remove-btn {
+  min-width: 90px;
+  max-width: 100%;
+  background: var(--danger);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: bold;
+  justify-self: end;
+}
+
+.table-wrap {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 720px;
+}
+th,
+td {
+  border: 1px solid var(--line);
+  text-align: center;
+  padding: 6px;
+}
+th {
+  background: #fafbfe;
+}
+td.time {
+  background: #fbfcff;
+  color: #444;
+  font-weight: 600;
+}
+
+.slot {
+  font-weight: 700;
+  border-radius: 6px;
+}
+.slot-content {
+  padding: 8px 6px;
+}
+.slot.overcap {
+  outline: 2px solid var(--danger);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+.legend-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid #999;
+}
+
+#alerts {
+  margin: 8px 0;
+}
+.alert {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  border: 1px solid #f7d2d4;
+  background: #fff3f3;
+  color: #9a1c1c;
+}
+
+footer {
+  padding: 8px 16px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Add or update this style for each course item */
+#coursesList .course-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Make input fields flexible */
+#coursesList .course-item input {
+  flex: 1 1 120px;
+  min-width: 0;
+}
+
+/* Ensure Remove button is visible and doesn't overflow */
+#coursesList .remove-btn {
+  flex: 0 0 auto;
+  margin-left: auto;
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 600px) {
+  #coursesList .course-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #coursesList .remove-btn {
+    margin-left: 0;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+  .item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .item button,
+  .item .remove-btn {
+    width: 100%;
+    margin-top: 8px;
+    justify-self: stretch;
+  }
+}
